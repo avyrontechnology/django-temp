@@ -1,0 +1,70 @@
+version: "3.8"
+
+services:
+  # Django app container
+  fmgeadda:
+    build: .
+    container_name: fmgeadda-service
+    # command: poetry run python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/fmgeadda
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - DB_HOST=fmgeadda-db # Database host (PostgreSQL container)
+      - DB_PORT=5432
+      - DB_NAME=fmgeadda-pro
+      - DB_USER=fmgeaddaxmax
+      - DB_PASSWORD=fmgeaddaxmax@1
+      - REDIS_HOST=fmgeadda-redis # Redis host
+      - REDIS_PORT=6379
+    depends_on:
+      - fmgeadda-db
+      - redis
+    # networks:
+    #   - django-net
+
+  # PostgreSQL container
+  fmgeadda-db:
+    image: postgres:13
+    container_name: fmgeadda-db
+    environment:
+      - POSTGRES_DB=fmgeadda-pro
+      - POSTGRES_USER=fmgeaddaxmax
+      - POSTGRES_PASSWORD=fmgeaddaxmax@1
+    volumes:
+      - fmgeadda_postgres_data:/var/lib/postgresql/data # Persist PostgreSQL data
+    ports:
+      - "5432:5432"
+    # networks:
+    #   - django-net
+
+  # Redis container
+  redis:
+    image: redis:6
+    container_name: fmgeadda-redis
+    ports:
+      - "6379:6379"
+    # networks:
+    #   - django-net
+
+  flower:
+    image: mher/flower:2.0.1
+    container_name: flower-celery
+    command: ["celery", "--broker=redis://redis:6379", "flower", "--port=5555"]
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - FLOWER_PORT=5555
+    ports:
+      - 5555:5555
+    depends_on:
+      - redis
+
+# Named volumes to persist data
+volumes:
+  fmgeadda_postgres_data:
+# Define custom networks for inter-service communication
+# networks:
+#   django-net:
+#     driver: bridge

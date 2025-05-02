@@ -1,2 +1,3 @@
-# django-temp
-django-temp for web
+# Django template
+
+Django template

@@ -21,6 +21,8 @@ from drf_yasg import openapi
 from rest_framework import permissions
 
 from auth_pro.views import RegisterView, APILogoutView, DeleteUserView
+from django.views.generic import TemplateView
+
 from .constants import INDEX_TITLE, SITE_HEADER, SITE_URL
 
 # Django admin customization
@@ -80,6 +82,7 @@ urlpatterns = [
     path(f"{BASE_URL_V1}", include('authors.urls')),
     path(f"{BASE_URL_V1}", include('navbar.urls')),
     path(f"{BASE_URL_V1}", include('footer.urls')),
+    path(f"{BASE_URL_V1}robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
     path(f"{BASE_URL_V1}category/", include('categories.urls')),
     path(f'{BASE_URL_V1}ckeditor/', include('ckeditor_uploader.urls')),
 ]

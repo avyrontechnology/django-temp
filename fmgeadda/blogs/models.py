@@ -12,7 +12,7 @@ class Blog(models.Model):
     meta_title = models.CharField(max_length=400)
     meta_description = models.TextField()
     meta_keywords = models.TextField()
-    meta_canonical = models.CharField(max_length=200)
+    meta_canonical = models.CharField(max_length=200,blank=True, null=True)
     og_title = models.CharField(max_length=300, blank=True, null=True)
     og_description = models.TextField(blank=True, null=True)
     og_url = models.URLField(max_length=500, blank=True, null=True)

@@ -1,0 +1,66 @@
+name: Build and Push Docker Image to DigitalOcean
+
+on:
+  push:
+    branches:
+      - feature-develop-2025 # Trigger on pushing to the 'feature-dev-2025' branch
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest # Runs on a GitHub-hosted runner with Ubuntu
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2 # Checks out the repository code
+        # with:
+        #   submodules: true  # Ensures submodules are initialized and updated
+
+      # - name: Set up SSH for private submodule access
+      #   run: |
+      #     # Create SSH directory
+      #     mkdir -p ~/.ssh
+
+      #     # Add the SSH private key (from GitHub Secrets)
+      #     echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+
+      #     # Set correct permissions for the private key
+      #     chmod 600 ~/.ssh/id_rsa
+
+      #     # Add GitHub to known hosts to avoid verification prompts
+      #     ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+      - name: See Submodule
+        run: git submodule status
+
+      - name: Set up Git to use PAT for authentication
+        run: |
+          git config --global url."https://${{ secrets.ACTIONS_DEPLOY_KEY }}@github.com/".insteadOf "https://github.com/"
+
+      - name: Verify Submodule
+        run: git submodule update --init
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+        with:
+          version: latest
+
+      - name: Log in to DigitalOcean Container Registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ secrets.DOCKER_REGISTRY }}
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v3
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ secrets.DOCKER_REGISTRY }}/ignouaddmission:integrationlatest
+          build-args: |
+            # Optionally pass build args if needed, e.g. for versioning
+            VERSION=latest
+
+      - name: Logout from Docker
+        run: docker logout ${{ secrets.DOCKER_REGISTRY }}

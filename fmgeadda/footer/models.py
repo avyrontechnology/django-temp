@@ -7,12 +7,10 @@ class Footer(models.Model):
     about_description = models.TextField(help_text="Short description under the brand name")
 
     quick_links_title = models.CharField(max_length=100, default="Quick Links")
-    quick_links = models.JSONField(help_text="List of {'label': 'About', 'url': '/about'}")
+    quick_links = models.JSONField(help_text="List of {'label': 'About', 'url': '/about'}",null=True, blank=True)
 
-    contact_title = models.CharField(max_length=100, default="Contact Us")
-    contact_address = models.CharField(max_length=255)
-    contact_phone = models.CharField(max_length=20)
-    contact_email = models.EmailField()
+    category_title = models.CharField(max_length=100, default="Category")
+    category_links = models.JSONField(help_text="List of {'label': 'About', 'url': '/about'}",null=True, blank=True)
 
     copyright_text = models.CharField(
         max_length=255, 

@@ -2,7 +2,7 @@ name: pullrequest
 on:
   pull_request:
     branches:
-      - feature--develop--2025
+      - ignouadmissionindia-service-prod
     types: [opened, synchronize, reopened]
 permissions:
   contents: read

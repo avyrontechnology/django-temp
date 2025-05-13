@@ -3,7 +3,7 @@ name: Build and Push Docker Image to DigitalOcean
 on:
   push:
     branches:
-      - feature--develop--2025 # Trigger on pushing to the 'feature-dev-2025' branch
+      - ignouadmissionindia-service-prod
 
 jobs:
   build-and-push:

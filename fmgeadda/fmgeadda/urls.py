@@ -82,6 +82,7 @@ urlpatterns = [
     path(f"{BASE_URL_V1}", include('authors.urls')),
     path(f"{BASE_URL_V1}", include('navbar.urls')),
     path(f"{BASE_URL_V1}", include('footer.urls')),
+    path(f"{BASE_URL_V1}", include('ads.urls')),
     path(f"{BASE_URL_V1}robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
     path(f"{BASE_URL_V1}category/", include('categories.urls')),
     path(f'{BASE_URL_V1}ckeditor/', include('ckeditor_uploader.urls')),

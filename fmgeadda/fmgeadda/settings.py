@@ -117,7 +117,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'navbar',
     'footer',
-    'categories'
+    'categories',
+    'ads'
 ]
 
 MIDDLEWARE = [

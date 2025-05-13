@@ -2,7 +2,7 @@ name: pullrequest
 on:
   pull_request:
     branches:
-      - feature-develop-2025
+      - feature--develop--2025
     types: [opened, synchronize, reopened]
 permissions:
   contents: read

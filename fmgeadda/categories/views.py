@@ -23,5 +23,6 @@ class CategoryListView(ListAPIView):
 class CategoryDetailView(APIView):
     def get(self, request, slug):
         category = get_object_or_404(Category, slug=slug)
-        serializer = CategorySerializer(category)
+        serializer = CategorySerializer(category, context={'request': request})
         return Response(serializer.data, status=status.HTTP_200_OK)
+

@@ -4,7 +4,6 @@ from utils.storage_backend import DigitalOceanStorage
 class Category(models.Model):
     title = models.CharField(max_length=100)
     slug = models.CharField(max_length=100, unique=True)
-    image = models.ImageField(upload_to='images/', storage=DigitalOceanStorage,blank=True, null=True)
     description = models.TextField(blank=True, null=True)
     meta_title = models.CharField(max_length=400)
     meta_description = models.TextField()

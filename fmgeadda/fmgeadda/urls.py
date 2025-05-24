@@ -31,7 +31,7 @@ admin.site.index_title = INDEX_TITLE
 admin.site.site_url = SITE_URL
 
 # Service details
-SERVICE_NAME = "ignouadmissionindia-service"
+SERVICE_NAME = "ignou-getadmissioninfo-service"
 VERSION_1 = "v1"
 BASE_URL_V1 = f"{SERVICE_NAME}/{VERSION_1}/"
 

@@ -77,7 +77,7 @@ urlpatterns = [
     path(f"{BASE_URL_V1}auth/delete/", DeleteUserView.as_view(), name="logout-token"),
     path(f"{BASE_URL_V1}", include("otp.urls")),
     path(f"{BASE_URL_V1}", include("user_properties.urls")),
-    path(f"{BASE_URL_V1}", include('blogs.urls')),
+    path(f"{BASE_URL_V1}api/", include('blogs.urls')),
     path(f"{BASE_URL_V1}", include('comments.urls')),
     path(f"{BASE_URL_V1}", include('authors.urls')),
     path(f"{BASE_URL_V1}", include('navbar.urls')),

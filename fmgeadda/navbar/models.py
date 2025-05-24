@@ -3,11 +3,8 @@ from django.db import models
 from utils.storage_backend import DigitalOceanStorage
 class Navbar(models.Model):
     name = models.CharField(max_length=100)
-    logo_data = models.BinaryField(editable=False, null=True, blank=True)
-    logo_content_type = models.CharField(max_length=100, null=True, blank=True)
-
-    fav_icon_data = models.BinaryField(editable=False, null=True, blank=True)
-    fav_icon_content_type = models.CharField(max_length=100, null=True, blank=True)
+    logo = models.ImageField(upload_to='images/',storage=DigitalOceanStorage, null=True, blank=True)
+    fav_icon = models.ImageField(upload_to='images/',storage=DigitalOceanStorage, null=True, blank=True)
     nav_bg_color = models.CharField(max_length=20, default="#ffffff")
     nav_text_color = models.CharField(max_length=20, default="#000000")
     heading_text_color = models.CharField(max_length=20, default="#000000", null=True, blank=True)

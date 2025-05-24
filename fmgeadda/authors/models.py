@@ -1,10 +1,9 @@
 from django.db import models
+from utils.storage_backend import DigitalOceanStorage
 
 class Author(models.Model):
     name = models.CharField(max_length=100)
-    image_data = models.BinaryField(null=True, blank=True, editable=False)
-    image_content_type = models.CharField(max_length=100, null=True, blank=True)
-    image_alt_text = models.CharField(max_length=255, blank=True,unique=True)
+    image = models.ImageField(upload_to='images/', storage=DigitalOceanStorage, blank=True)
     bio = models.TextField()
     twitter = models.URLField(blank=True, null=True)
     linkedin = models.URLField(blank=True, null=True)

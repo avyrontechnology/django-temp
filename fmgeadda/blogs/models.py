@@ -24,15 +24,10 @@ class Blog(models.Model):
     tags = models.TextField(null=True, blank=True)
     is_popular = models.BooleanField(default=False)
     is_breadcrumb_enable = models.BooleanField(default=False)
-
-    blog_img_data = models.BinaryField(editable=False, null=True, blank=True)
-    blog_img_content_type = models.CharField(max_length=100, null=True, blank=True)
+    blog_img = models.ImageField(upload_to='images/', storage=DigitalOceanStorage, blank=True)
     blog_img_alt_text = models.CharField(max_length=300, blank=True)
-
-    banner_img_data = models.BinaryField(editable=False, null=True, blank=True)
-    banner_img_content_type = models.CharField(max_length=100, null=True, blank=True)
+    banner_img = models.ImageField(upload_to='images/', storage=DigitalOceanStorage, blank=True)
     banner_img_alt_text = models.CharField(max_length=300, blank=True)
-
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     status = models.CharField(

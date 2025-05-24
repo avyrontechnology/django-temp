@@ -15,4 +15,4 @@ class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ['id', 'title', 'slug', 'description', 'image', 'meta_title', 'meta_description', 'meta_keywords', 'blogs','og_title','og_description','og_url','auto']
+        fields = ['id', 'title', 'slug', 'description', 'meta_title', 'meta_description', 'meta_keywords', 'blogs','og_title','og_description','og_url','auto']

@@ -57,7 +57,7 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_REGISTRY }}/ignouaddmission:integrationlatest
+          tags: ${{ secrets.DOCKER_REGISTRY }}/ignou-service:prodlatest
           build-args: |
             # Optionally pass build args if needed, e.g. for versioning
             VERSION=latest

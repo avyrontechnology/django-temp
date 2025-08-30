@@ -118,7 +118,8 @@ INSTALLED_APPS = [
     'navbar',
     'footer',
     'categories',
-    'ads'
+    'ads',
+    'lead'
 ]
 
 MIDDLEWARE = [

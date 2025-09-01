@@ -1,0 +1,5 @@
+MAGLO_API_URL = "https://maglo-service.makunaiglobal.ai/maglo-service/v1/create-external-lead"
+COLLEGE_HAI_API_URL = "https://collegehai-outbound.makunaiglobal.ai/choutbound-service/v1/inbound/"
+DISTANCE_ADMISSIONS_SOURCE_KEY = "8d98d67d-f87d-49a8-8fce-44be9ddcd0f2"
+ONLINE_CHANNEL_KEY = "53659a31-2ef5-462c-bf8a-c7525e9e8555"
+ORIGIN_KEY = "d1d10186-1d2d-4e5d-8299-aca2afe9e3f2"

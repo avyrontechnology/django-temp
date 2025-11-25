@@ -3,9 +3,6 @@ from .models import Lead
 from django.contrib.admin.filters import DateFieldListFilter
 from datetime import date, timedelta
 
-from django.contrib.admin.filters import DateFieldListFilter
-from datetime import date, timedelta
-
 class CustomDateFieldListFilter(DateFieldListFilter):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

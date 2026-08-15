@@ -6,6 +6,7 @@ from comments.serializers import CommentSerializer
 from categories.list_serializer import CategoryListSerializer
 from django.urls import reverse
 
+
 class BlogListSerializer(serializers.ModelSerializer):
     blog_img_url = serializers.SerializerMethodField()
 
